@@ -2,7 +2,7 @@ using UnityEngine;
 
 public interface IDamageable
 {
-    public void TakeDamage();
+    public void TakeDamage(int damage);
     // public abstract void TakeDamage();
 }
 public interface IInteractable

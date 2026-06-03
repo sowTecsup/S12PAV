@@ -1,6 +1,8 @@
+using Sirenix.OdinInspector;
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 
@@ -8,7 +10,9 @@ using UnityEngine.InputSystem;
 public class CharacterController : BaseEntity , IDamageable
 {
     public InputSystem_Actions inputs;
-    public Rigidbody2D rigibody; 
+    public Rigidbody2D rigibody;
+
+    public int playerHP;
 
     [Header("Estadísticas de Movimiento")]
     public float Speed = 8f;
@@ -25,6 +29,14 @@ public class CharacterController : BaseEntity , IDamageable
 
     private int facingDirection = 1; // 1 = Derecha, -1 = Izquierda
     private bool isDashing = false;
+
+
+    public static Action OnDeath;
+    public static Action<int> OnHit;
+    public static Action OnJump;
+    public static Action OnHeal;
+
+    public UnityEvent OnPlayerStepUE;
 
     private void Awake()
     {
@@ -66,7 +78,7 @@ public class CharacterController : BaseEntity , IDamageable
         if (isDashing) return;
 
         // Aplicamos el movimiento. 
-        rigibody.linearVelocity = new Vector2(MoveInput * Speed, rigibody.linearVelocity.y);
+        rigibody.linearVelocity = new Vector2(PlayerInputs.MoveInput.x * Speed, rigibody.linearVelocity.y);
     }
 
     private void OnMovementStart(InputAction.CallbackContext context)
@@ -92,7 +104,9 @@ public class CharacterController : BaseEntity , IDamageable
             // Reseteamos la velocidad en Y antes de saltar para que el salto siempre tenga la misma fuerza
             rigibody.linearVelocity = new Vector2(rigibody.linearVelocity.x, 0);
             rigibody.AddForce(Vector2.up * JumpForce, ForceMode2D.Impulse);
+            OnJump?.Invoke();
         }
+
     }
 
     private void OnDashStart(InputAction.CallbackContext context)
@@ -134,9 +148,13 @@ public class CharacterController : BaseEntity , IDamageable
         isDashing = false;
     }
 
-    public void TakeDamage()
+    [Button]
+    public void TakeDamage(int damage)
     {
+        playerHP -= damage;
         // Lógica de recibir daño
+        OnHit?.Invoke(playerHP);
+        OnPlayerStepUE?.Invoke();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

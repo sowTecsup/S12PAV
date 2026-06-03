@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31fdd4b314f806042be3e912e008718f, type: 3}
+  m_Name: EntitySO 5
+  m_EditorClassIdentifier: Assembly-CSharp::EntitySO
+  ID: 1
+  sprite: {fileID: -868130965, guid: c7d9dcaa9c252eb42abe8d3e464253ee, type: 3}
+  HP: 10

@@ -29,24 +29,3 @@ public class UIManager : MonoBehaviour
 }
 
 
-
-
-public class EnemyBase
-{
-    public List<Parts> partss;
-}
-
-
-public class Parts
-{
-    public enum PartType partType;
-}
-
-public enum PartType
-{
-    None,
-    Eye,
-    Arm,
-    Leg,
-    Body
-}
